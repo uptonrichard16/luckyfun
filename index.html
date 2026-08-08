@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lucky.fun — The Web3 Casino</title>
+<link rel="icon" type="image/png" href="logo.png">
+<style>
+  :root{
+    --bg: #0f2417;
+    --bg-alt: #16301f;
+    --card: #1c3a26;
+    --border: rgba(255,255,255,0.08);
+    --green: #4fd130;
+    --green-dark: #3aa823;
+    --text: #ffffff;
+    --text-muted: #9db6a4;
+    --text-faint: #6f8a7a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: radial-gradient(circle at 50% 0%, #1d3d26 0%, var(--bg) 60%);
+    color: var(--text);
+    min-height: 100vh;
+  }
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+
+  header{
+    border-bottom: 1px solid var(--border);
+    background: #133521;
+    position: sticky;
+    top:0;
+    z-index: 100;
+  }
+  .header-inner{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px 40px;
+  }
+  .logo{display:flex;align-items:center;gap:10px;}
+  .logo img{height:34px;}
+  nav{display:flex;gap:28px;align-items:center;}
+  nav a{color:var(--text-muted);font-weight:600;font-size:15px;transition:color .15s;}
+  nav a:hover{color:var(--text);}
+
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding: 12px 24px;
+    border-radius: 10px;
+    font-weight:700;
+    font-size:15px;
+    border:none;
+    cursor:pointer;
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn-primary{
+    background: linear-gradient(180deg, var(--green), var(--green-dark));
+    color:#08170d;
+    box-shadow: 0 4px 20px rgba(79,209,48,0.35);
+  }
+  .btn-primary:hover{transform: translateY(-1px); box-shadow: 0 6px 26px rgba(79,209,48,0.5);}
+  .btn-primary:disabled{opacity:.7;cursor:default;}
+  .btn-ghost{
+    background: transparent;
+    color: var(--text);
+    border:1px solid var(--border);
+  }
+  .btn-ghost:hover{background: rgba(255,255,255,0.06);}
+
+  #wallet-status{
+    font-size:13px;
+    color: var(--text-muted);
+    margin-top:10px;
+  }
+
+  .hero{
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 100px 40px 80px;
+    text-align:center;
+  }
+  .hero .pill{
+    display:inline-block;
+    padding:6px 16px;
+    border-radius:999px;
+    background: rgba(79,209,48,0.12);
+    border: 1px solid rgba(79,209,48,0.3);
+    color: var(--green);
+    font-size:13px;
+    font-weight:700;
+    letter-spacing:.03em;
+    margin-bottom:24px;
+  }
+  .hero h1{
+    font-size: 56px;
+    line-height:1.1;
+    font-weight:800;
+    margin-bottom:20px;
+    letter-spacing:-0.02em;
+  }
+  .hero h1 span{color: var(--green);}
+  .hero p.sub{
+    font-size:18px;
+    color: var(--text-muted);
+    max-width:560px;
+    margin: 0 auto 36px;
+    line-height:1.6;
+  }
+  .hero-actions{
+    display:flex;
+    gap:16px;
+    justify-content:center;
+    flex-wrap:wrap;
+  }
+  .hero-actions .btn{padding:16px 32px;font-size:16px;}
+
+  .stats{
+    display:flex;
+    justify-content:center;
+    gap:60px;
+    margin-top:70px;
+    flex-wrap:wrap;
+  }
+  .stats div{text-align:center;}
+  .stats .num{font-size:30px;font-weight:800;color:var(--green);}
+  .stats .label{font-size:13px;color:var(--text-faint);margin-top:4px;}
+
+  section.benefits{
+    max-width:1100px;
+    margin: 40px auto 100px;
+    padding: 0 40px;
+  }
+  section.benefits h2{
+    text-align:center;
+    font-size:34px;
+    font-weight:800;
+    margin-bottom:12px;
+  }
+  section.benefits p.lead{
+    text-align:center;
+    color: var(--text-muted);
+    max-width: 620px;
+    margin: 0 auto 50px;
+    line-height:1.6;
+  }
+  .cards{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap:24px;
+  }
+  .card{
+    background: var(--card);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:28px;
+  }
+  .card .icon{
+    width:44px;height:44px;
+    border-radius:10px;
+    background: rgba(79,209,48,0.15);
+    display:flex;align-items:center;justify-content:center;
+    font-size:22px;
+    margin-bottom:16px;
+  }
+  .card h3{font-size:18px;margin-bottom:8px;}
+  .card p{font-size:14px;color:var(--text-muted);line-height:1.6;}
+
+  footer{
+    background: #133521;
+    border-top:1px solid var(--border);
+    padding: 60px 40px 30px;
+  }
+  .footer-inner{
+    max-width:1100px;
+    margin:0 auto;
+  }
+  .footer-top{
+    display:flex;
+    justify-content:space-between;
+    gap:40px;
+    flex-wrap:wrap;
+    padding-bottom:40px;
+  }
+  .footer-brand{max-width:320px;}
+  .footer-brand .logo{margin-bottom:16px;}
+  .footer-brand p{color:var(--text-faint);font-size:14px;line-height:1.6;}
+
+  .footer-community h4{font-size:15px;margin-bottom:16px;color:var(--text);}
+  .footer-community ul{list-style:none;}
+  .footer-community li{margin-bottom:12px;}
+  .footer-community a{
+    display:flex;align-items:center;gap:10px;
+    color: var(--text-muted);
+    font-size:14px;
+    transition: color .15s;
+  }
+  .footer-community a:hover{color:var(--text);}
+
+  .footer-legal{
+    border-top:1px solid var(--border);
+    padding-top:30px;
+    color: var(--text-faint);
+    font-size:13px;
+    line-height:1.7;
+  }
+  .footer-bottom{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:24px;
+    flex-wrap:wrap;
+    gap:12px;
+    color: var(--text-faint);
+    font-size:14px;
+  }
+
+  @media (max-width:640px){
+    header{padding:16px 20px;}
+    nav{display:none;}
+    .hero{padding:60px 20px 50px;}
+    .hero h1{font-size:36px;}
+    .stats{gap:30px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <img src="logo.png" alt="Lucky.fun logo">
+    </div>
+    <nav>
+      <a href="#">Casino</a>
+      <a href="#">Sports</a>
+      <a href="#">Promotions</a>
+      <a href="#">Rewards</a>
+    </nav>
+    <div>
+      <button class="btn btn-primary" id="connect-btn" onclick="connectWallet()">Connect Wallet</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <span class="pill">Provably Fair &middot; Crypto Native</span>
+  <h1>Play smarter. <span>Get lucky.</span></h1>
+  <p class="sub">Lucky.fun is the on-chain casino built for crypto players — instant deposits, instant payouts, and a full suite of originals, slots, and sportsbook, all backed by provably fair tech.</p>
+  <div class="hero-actions">
+    <button class="btn btn-primary" onclick="connectWallet()">Connect Wallet</button>
+    <a class="btn btn-ghost" href="#benefits">Learn More</a>
+  </div>
+  <div id="wallet-status"></div>
+
+  <div class="stats">
+    <div><div class="num">$0</div><div class="label">Withdrawal Fees</div></div>
+    <div><div class="num">24/7</div><div class="label">Instant Payouts</div></div>
+    <div><div class="num">100%</div><div class="label">Provably Fair</div></div>
+  </div>
+</section>
+
+<section class="benefits" id="benefits">
+  <h2>Why players choose Lucky</h2>
+  <p class="lead">No sign-up forms, no waiting on withdrawals, no black-box RNGs. Just connect your wallet and play.</p>
+  <div class="cards">
+    <div class="card">
+      <div class="icon">⚡</div>
+      <h3>Instant Deposits &amp; Withdrawals</h3>
+      <p>Connect your wallet and play in seconds. Cash out your winnings on-chain, whenever you want, with no delays.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🔒</div>
+      <h3>Provably Fair</h3>
+      <p>Every game outcome can be independently verified on-chain, so you never have to take our word for it.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🍀</div>
+      <h3>Lucky Originals</h3>
+      <p>Exclusive in-house games like Coinflip, Plinko, Mines and Limbo you won't find anywhere else.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🎁</div>
+      <h3>Rewards That Pay</h3>
+      <p>Weekly races, challenges, and rakeback rewards mean the more you play, the more comes back to you.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo"><img src="logo.png" alt="Lucky.fun logo" style="height:32px;"></div>
+        <p>The on-chain casino built for crypto players. Play originals, slots, and sports — all provably fair.</p>
+      </div>
+      <div class="footer-community">
+        <h4>Community</h4>
+        <ul>
+          <li><a href="https://x.com/luckyfun">𝕏</a></li>
+          <li><a href="https://www.instagram.com/luckyfun">Instagram</a></li>
+          <li><a href="https://discord.com/invite/luckyfun">Discord</a></li>
+        </ul>
+      </div>
+      <div class="footer-community">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="https://lucky.fun/privacy-policy">Privacy Policy</a></li>
+          <li><a href="https://lucky.fun/legal/terms">Terms of Service</a></li>
+          <li><a href="https://lucky.fun/sports-betting-rules">Sports Betting Rules</a></li>
+          <li><a href="https://lucky.fun/bonus-terms-conditions">Bonus Terms &amp; Conditions</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-legal">
+      Lucky is owned and operated by Good Luck Ltd, registration number 16147, incorporated in the Autonomous Island of Anjouan, Union of Comoros, with its registered office at Hamchako, Mutsamudu, and is licensed by the Government of the Autonomous Island of Anjouan to offer games of chance under license number ALSI 202510021 F11. Contact us at support@lucky.fun.
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Lucky | Inc. All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  async function connectWallet(){
+    const status = document.getElementById('wallet-status');
+    const btn = document.getElementById('connect-btn');
+    if (typeof window.ethereum === 'undefined') {
+      status.textContent = 'No wallet found — install MetaMask or another Web3 wallet.';
+      return;
+    }
+    try {
+      btn.disabled = true;
+      btn.textContent = 'Connecting...';
+      const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
+      const addr = accounts[0];
+      const short = addr.slice(0,6) + '...' + addr.slice(-4);
+      btn.textContent = short;
+      status.textContent = 'Connected: ' + short;
+    } catch (err) {
+      status.textContent = 'Connection request rejected.';
+      btn.textContent = 'Connect Wallet';
+    } finally {
+      btn.disabled = false;
+    }
+  }
+</script>
+
+</body>
+</html>
